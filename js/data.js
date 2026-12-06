@@ -89,6 +89,10 @@
 
         statsTitle: 'Статистика',
         statsEmpty: 'Пока нет данных. Начни с «Чтения».',
+        chartTitle: 'График времени',
+        chartIntro: 'Среднее время предложения по дням, последние 30 дней',
+        chartNoData: 'Пока нет чистых прочтений. Пройди одно предложение, и график появится.',
+        chartAria: 'График среднего времени чтения по дням',
         totalRead: 'Прочитано предложений',
         totalTrain: 'Пройдено в тренажёре',
         accuracy: 'Точность',
@@ -197,6 +201,10 @@
 
         statsTitle: 'Statistics',
         statsEmpty: 'No data yet. Start with Reading.',
+        chartTitle: 'Time chart',
+        chartIntro: 'Average sentence time per day, last 30 days',
+        chartNoData: 'No clean readings yet. Pass one sentence and the chart appears.',
+        chartAria: 'Chart of average reading time per day',
         totalRead: 'Sentences read',
         totalTrain: 'Passed in training',
         accuracy: 'Accuracy',

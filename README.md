@@ -44,7 +44,15 @@ No installation, no build step, no internet connection is required. The interfac
 ### Progress
 
 - **Mistakes** — every sentence that is still failing, with the mode, the failure count and two buttons: repeat one or remove.
-- **Statistics** — sentences read, sentences passed in training, accuracy, average and best time, error types, and the five hardest sentences.
+- **Statistics** — a time chart, sentences read, sentences passed in training, accuracy, average and best time, error types, and the five hardest sentences.
+
+### Time chart
+
+- Shows the average time of a clean first attempt per day for the last 30 days.
+- Two lines: reading with niqqud and training without it. Training is slower, so the lines are kept apart.
+- Days without attempts are skipped, so the line connects only days with data.
+- The chart starts with the first new attempt. Attempts made before this version are in the totals but not on the chart.
+- The attempt log keeps the last 800 clean first attempts.
 
 ---
 
@@ -193,6 +201,7 @@ Saved data:
 - per-sentence progress for reading and training;
 - failure counters, streaks and error types;
 - best and average times;
+- the attempt log behind the time chart;
 - translation statistics;
 - session size, font, language and the mistake-first setting.
 
@@ -200,7 +209,7 @@ Saved data:
 
 | Key | Purpose |
 |---|---|
-| `hebrew_reading_v1` | settings, progress and statistics |
+| `hebrew_reading_v1` | settings, progress, statistics and the attempt log |
 | `hebrew_theme_v1` | theme (shared with the other Hebrew apps) |
 
 **Reset progress** in Settings clears everything except the settings. **Clear mistakes** clears only the mistake records. Both ask for confirmation.

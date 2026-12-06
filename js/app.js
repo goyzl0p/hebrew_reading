@@ -635,6 +635,81 @@
     return html + '</div>';
   }
 
+  function chartView() {
+    var rows = S.series(30);
+    if (!rows.length) {
+      return '<div class="section-title small">' + esc(t('chartTitle')) + '</div>' +
+        '<div class="empty">' + esc(t('chartNoData')) + '</div>';
+    }
+
+    var W = 320;
+    var H = 152;
+    var L = 30;
+    var R = 8;
+    var T = 8;
+    var B = 20;
+    var innerW = W - L - R;
+    var innerH = H - T - B;
+    var max = 1;
+    rows.forEach(function (r) {
+      if (r.read > max) max = r.read;
+      if (r.train > max) max = r.train;
+    });
+    var top = Math.ceil(max / 1000);
+    if (top < 1) top = 1;
+
+    function x(i) {
+      return rows.length === 1 ? L + innerW / 2 : L + (i * innerW) / (rows.length - 1);
+    }
+    function y(ms) {
+      return T + innerH - (ms / 1000 / top) * innerH;
+    }
+    function line(field) {
+      var pts = [];
+      rows.forEach(function (r, i) {
+        if (r[field] > 0) pts.push(x(i).toFixed(1) + ',' + y(r[field]).toFixed(1));
+      });
+      return pts.length > 1 ? '<polyline class="chart-line ' + field + '" points="' + pts.join(' ') + '"/>' : '';
+    }
+    function dots(field) {
+      var out = '';
+      rows.forEach(function (r, i) {
+        if (r[field] > 0) {
+          out += '<circle class="chart-dot ' + field + '" cx="' + x(i).toFixed(1) + '" cy="' + y(r[field]).toFixed(1) + '" r="2.6"/>';
+        }
+      });
+      return out;
+    }
+
+    var grid = '';
+    [0, 0.5, 1].forEach(function (k) {
+      var gy = T + innerH - k * innerH;
+      grid += '<line class="chart-grid" x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '"/>';
+      grid += '<text class="chart-lbl" x="' + (L - 4) + '" y="' + (gy + 2.5).toFixed(1) + '" text-anchor="end">' +
+        esc(tf('seconds', { s: (top * k).toFixed(top * k % 1 ? 1 : 0) })) + '</text>';
+    });
+
+    function dayLabel(d) {
+      return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2);
+    }
+
+    var first = dayLabel(rows[0].date);
+    var last = dayLabel(rows[rows.length - 1].date);
+
+    return '<div class="chart-head">' +
+      '<div class="section-title small">' + esc(t('chartTitle')) + '</div>' +
+      '<div class="chart-legend">' +
+      '<span><i class="read"></i>' + esc(t('tabRead')) + '</span>' +
+      '<span><i class="train"></i>' + esc(t('tabTrain')) + '</span>' +
+      '</div></div>' +
+      '<div class="chart-intro">' + esc(t('chartIntro')) + '</div>' +
+      '<div class="chart-wrap"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t('chartAria')) + '">' +
+      grid + line('read') + line('train') + dots('read') + dots('train') +
+      '<text class="chart-lbl" x="' + L + '" y="' + (H - 5) + '" text-anchor="start">' + first + '</text>' +
+      (rows.length > 1 ? '<text class="chart-lbl" x="' + (W - R) + '" y="' + (H - 5) + '" text-anchor="end">' + last + '</text>' : '') +
+      '</svg></div>';
+  }
+
   function renderStats() {
     var tot = S.totals();
     var tr = S.translateTotals();
@@ -653,6 +728,8 @@
     if (!tot.read && !tot.fails) {
       return html + '<div class="empty">' + esc(t('statsEmpty')) + '</div>';
     }
+
+    html += chartView();
 
     html += '<div class="rows">' +
       '<div class="row"><span>' + esc(t('totalRead')) + '</span><b>' + tot.read + ' / ' + corpus.length + '</b></div>' +

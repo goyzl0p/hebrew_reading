@@ -16,7 +16,8 @@
         startWithMistakes: D.startWithMistakes
       },
       progress: {},
-      translate: {}
+      translate: {},
+      log: []
     };
   }
 
@@ -34,6 +35,7 @@
         }
         if (parsed.progress && typeof parsed.progress === 'object') out.progress = parsed.progress;
         if (parsed.translate && typeof parsed.translate === 'object') out.translate = parsed.translate;
+        if (Array.isArray(parsed.log)) out.log = parsed.log.filter(validLogEntry);
       }
       return out;
     } catch (e) {
@@ -80,6 +82,7 @@
         rec.msSum += ms;
         rec.msCount++;
         if (!rec.best || ms < rec.best) rec.best = ms;
+        addLog(mode, ms);
       }
     } else {
       rec.fails++;
@@ -91,6 +94,50 @@
     var closed = wasMistake && rec.streak >= 2;
     save();
     return { closed: closed };
+  }
+
+  function validLogEntry(e) {
+    return e && typeof e.t === 'number' && typeof e.ms === 'number' && e.ms > 0;
+  }
+
+  function addLog(mode, ms) {
+    state.log.push({ t: Date.now(), ms: Math.round(ms), mode: mode === 'train' ? 'train' : 'read' });
+    if (state.log.length > 800) state.log = state.log.slice(-800);
+  }
+
+  function pad(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  // Average clean first-attempt time per local day, oldest first.
+  function series(days) {
+    var cutoff = Date.now() - days * 86400000;
+    var byDay = {};
+    var order = [];
+    state.log.forEach(function (e) {
+      if (e.t < cutoff) return;
+      var d = new Date(e.t);
+      var key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      if (!byDay[key]) {
+        byDay[key] = { key: key, date: new Date(d.getFullYear(), d.getMonth(), d.getDate()), read: { sum: 0, n: 0 }, train: { sum: 0, n: 0 } };
+        order.push(key);
+      }
+      var bucket = e.mode === 'train' ? byDay[key].train : byDay[key].read;
+      bucket.sum += e.ms;
+      bucket.n++;
+    });
+    order.sort();
+    return order.map(function (k) {
+      var row = byDay[k];
+      return {
+        key: row.key,
+        date: row.date,
+        read: row.read.n ? row.read.sum / row.read.n : 0,
+        train: row.train.n ? row.train.sum / row.train.n : 0,
+        readN: row.read.n,
+        trainN: row.train.n
+      };
+    });
   }
 
   function passed(id, mode) {
@@ -267,6 +314,7 @@
     translatePick: translatePick,
     translateTotals: translateTotals,
     prune: prune,
+    series: series,
     resolve: resolve,
     setSetting: setSetting,
     reset: reset,

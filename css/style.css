@@ -184,6 +184,23 @@ input#answer:focus{border-color:var(--accent);background:var(--input-focus);
 .problem-row .muted{font-size:12px;color:var(--muted);font-weight:700;}
 .pill{font-size:11px;font-weight:800;color:var(--danger);background:var(--bad-bg);
   border:1px solid var(--border);border-radius:999px;padding:2px 8px;}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.chart-head .section-title.small{margin:0;}
+.chart-legend{display:flex;gap:12px;font-size:11px;font-weight:700;color:var(--muted);}
+.chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;}
+.chart-legend i.read{background:var(--accent2);}
+.chart-legend i.train{background:var(--olive);}
+.chart-intro{font-size:11.5px;font-weight:600;color:var(--faint);margin:4px 0 8px;}
+.chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:8px 6px 2px;box-shadow:var(--shadow-soft);margin-bottom:18px;}
+.chart-wrap svg{display:block;width:100%;height:auto;}
+.chart-grid{stroke:var(--track);stroke-width:1;}
+.chart-lbl{fill:var(--faint);font-size:8px;font-family:inherit;}
+.chart-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.chart-line.read{stroke:var(--accent2);}
+.chart-line.train{stroke:var(--olive);}
+.chart-dot.read{fill:var(--accent2);}
+.chart-dot.train{fill:var(--olive);}
 .bars{display:flex;flex-direction:column;gap:8px;}
 .bar-row{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;}
 .bar-lbl{width:88px;flex-shrink:0;color:var(--muted);}
