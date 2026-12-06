@@ -110,6 +110,7 @@
         clearMistakesConfirm: 'Очистить список ошибок? Пройденные предложения останутся.',
 
         toastLatin: 'Нужна латиница',
+        toastEmpty: 'Введи ответ',
         toastMistakeClosed: 'Ошибка закрыта',
         toastAccepted: 'Засчитано как «почти»',
         toastNoVoice: 'Речь в этом браузере недоступна',
@@ -216,6 +217,7 @@
         clearMistakesConfirm: 'Clear the mistake list? Passed sentences stay.',
 
         toastLatin: 'Latin letters only',
+        toastEmpty: 'Type an answer',
         toastMistakeClosed: 'Mistake closed',
         toastAccepted: 'Accepted as almost',
         toastNoVoice: 'Speech is not available in this browser',

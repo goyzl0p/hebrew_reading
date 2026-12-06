@@ -104,6 +104,7 @@ Cyrillic input is rejected with a hint and is not scored.
 - A third failure removes the sentence from the session and adds it to the result list.
 - The session ends when every chosen sentence is passed.
 - Time is recorded for every attempt, but only clean first attempts count for the average and the record.
+- Time stops while the browser tab is hidden.
 
 ---
 

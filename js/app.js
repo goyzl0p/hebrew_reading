@@ -260,7 +260,7 @@
     var res = N.score(sess.current.s.tr, raw);
 
     if (res.status === 'empty') {
-      toast(t('toastLatin'));
+      toast(t('toastEmpty'));
       input.focus();
       return;
     }
@@ -893,6 +893,17 @@
       if (!sess || !sess.pending) return;
       e.preventDefault();
       primaryAction();
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      var sess = sessions[screen];
+      if (!sess || !sess.current || sess.pending) return;
+      if (document.hidden) {
+        sess.current.hiddenAt = performance.now();
+      } else if (sess.current.hiddenAt) {
+        sess.current.startedAt += performance.now() - sess.current.hiddenAt;
+        sess.current.hiddenAt = 0;
+      }
     });
 
     if ('speechSynthesis' in window) {
