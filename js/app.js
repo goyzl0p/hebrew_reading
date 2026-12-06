@@ -710,7 +710,7 @@
     html += '<label class="switch-row"><span>' + esc(t('startWithMistakes')) + '</span>' +
       '<input type="checkbox" id="set-mistakes"' + (st.startWithMistakes ? ' checked' : '') + '></label>';
 
-    html += '<div class="field"><span class="field-lbl">' + esc(t('fontPlain')) + ' / ' + esc(t('fontCursive')) + '</span>' +
+    html += '<div class="field"><span class="field-lbl">' + esc(t('fontLabel')) + '</span>' +
       '<div class="chips">' +
       '<button class="chip' + (st.font === 'plain' ? ' active' : '') + '" type="button" data-act="font" data-v="plain">' + esc(t('fontPlain')) + '</button>' +
       '<button class="chip' + (st.font === 'cursive' ? ' active' : '') + '" type="button" data-act="font" data-v="cursive">' + esc(t('fontCursive')) + '</button>' +

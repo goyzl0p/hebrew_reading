@@ -26,6 +26,7 @@
         themeLight: 'Светлая тема',
         settings: 'Настройки',
 
+        fontLabel: 'Шрифт',
         fontPlain: 'Печатный',
         fontCursive: 'Прописной',
 
@@ -133,6 +134,7 @@
         themeLight: 'Light theme',
         settings: 'Settings',
 
+        fontLabel: 'Font',
         fontPlain: 'Print',
         fontCursive: 'Cursive',
 
