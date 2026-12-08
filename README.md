@@ -2,9 +2,7 @@
 
 A reading speed trainer for Hebrew sentences with transliteration checking.
 
-[Open the app](https://goyzl0p.github.io/hebrew_reading) · [Русская версия](README_RU.md)
-
-<img src="screenshot.png" width="320" alt="Reading trainer">
+[Open the app](https://goyzl0p.github.io/hebrew_reading)
 
 ## What is inside
 
