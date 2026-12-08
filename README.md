@@ -1,6 +1,6 @@
 # Hebrew · Reading — Reading Speed Trainer
 
-[Open the app](https://websamurai01.github.io/hebrew_reading) · [Русская версия](README_RU.md)
+[Open the app](https://goyzl0p.github.io/hebrew_reading) · [Русская версия](README_RU.md)
 
 An offline trainer for reading Hebrew sentences and writing their transliteration in Latin letters. It measures reading speed, checks the answer with tolerance for different transliteration habits, and keeps a list of mistakes that closes itself after two clean passes.
 
@@ -8,7 +8,7 @@ An offline trainer for reading Hebrew sentences and writing their transliteratio
 
 ## Quick start
 
-1. [Open the app](https://websamurai01.github.io/hebrew_reading)
+1. [Open the app](https://goyzl0p.github.io/hebrew_reading)
 2. Open the **Reading** tab and press **Start**.
 3. Read the vocalised sentence and type its transliteration in Latin letters.
 4. Press **Enter** or **Check**.
