@@ -1,8 +1,12 @@
-# Hebrew · Reading
+<div align="center">
 
-A reading speed trainer for Hebrew sentences with transliteration checking.
+<img src="assets/hero.svg" width="100%" alt="Hebrew · Reading">
 
-[Open the app](https://goyzl0p.github.io/hebrew_reading)
+[![Live](https://img.shields.io/badge/live-open-c8654d?style=flat-square)](https://goyzl0p.github.io/hebrew_reading)
+![Offline](https://img.shields.io/badge/offline-yes-6b8e4e?style=flat-square)
+![No build](https://img.shields.io/badge/build-none-2d7d8c?style=flat-square)
+
+</div>
 
 ## What is inside
 
@@ -43,43 +47,6 @@ A reading speed trainer for Hebrew sentences with transliteration checking.
 
 - Session size, font, language, theme, start with mistakes.
 - Reset progress and clear mistakes.
-
-## For developers
-
-<details>
-<summary>Data, transliteration, storage</summary>
-
-Dictionaries live in `js/sentences_easy.js`, `js/sentences_normal.js`, `js/sentences_hard.js`. Fields: `id`, `level`, `he`, `tr`, `ru`, `en`, `words`.
-
-Checks:
-
-```sh
-node tests/check-data.mjs
-node tests/check-scoring.mjs
-```
-
-`localStorage` keys: `hebrew_reading_v1` (progress and settings), `hebrew_theme_v1` (theme).
-
-Transliteration scheme:
-
-| Letter | Latin |
-|---|---|
-| א, ע | not written |
-| ב | b, v without dagesh |
-| ג, ד, ז, ט, ל, ס, ק, ר, ת | g, d, z, t, l, s, k, r, t |
-| ה | h, not written at the end of a word |
-| ו | v; as a vowel u / o |
-| ח | ch |
-| י | y; as a vowel i |
-| כ / ך | k with dagesh, ch without |
-| מ / ם, נ / ן | m, n |
-| פ / ף | p with dagesh, f without |
-| צ / ץ | tz |
-| ש | sh; שׂ is s |
-
-Vowels: ַ a, ָ a (o for qamats qatan), ֵ e, ֶ e, ִ i, ֹ o, ֻ u, ְ e or nothing. Dagesh hazaq is not doubled. Prefixes are part of the word: הַבַּיִת → `habayit`.
-
-</details>
 
 ## Limits
 
