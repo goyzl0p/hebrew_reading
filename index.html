@@ -20,17 +20,20 @@
 <body>
 
 <header>
-  <div class="title-row">
-    <div class="title" id="app-title" data-i18n="appTitle">Иврит · Чтение</div>
-    <div class="header-tools">
+  <div class="wrap-top">
+    <div class="wrap-tools header-tools">
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Язык">
+        <button class="flag-btn" type="button" data-lang="ru" title="Русский" aria-label="Русский"><span>RU</span></button>
+        <button class="flag-btn" type="button" data-lang="en" title="English" aria-label="English"><span>US</span></button>
+      </div>
       <button class="tool-btn" id="btn-theme" type="button" aria-label="Тема">🌙</button>
       <button class="tool-btn" id="btn-settings" type="button" aria-label="Настройки">⚙️</button>
-      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Язык">
-        <button class="flag-btn" type="button" data-lang="ru" title="Русский" aria-label="Русский"><span aria-hidden="true">🇷🇺</span></button>
-        <button class="flag-btn" type="button" data-lang="en" title="English" aria-label="English"><span aria-hidden="true">🇺🇸</span></button>
-      </div>
     </div>
+    <div class="wrap-squares" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
+  <div class="wrap-word heb" dir="rtl">קריאה</div>
+  <div class="title" id="app-title" data-i18n="appTitle">Иврит · Чтение</div>
+  <div class="wrap-rule"></div>
   <div class="tabs" id="tabs">
     <div class="tab active" data-tab="read" data-i18n="tabRead">Чтение</div>
     <div class="tab" data-tab="train" data-i18n="tabTrain">Тренировка</div>
